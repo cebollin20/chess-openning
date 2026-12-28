@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Opening Coach">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Opening Coach</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--panel2:#1b2a40;--ink:#f4f7fb;--muted:#9aabc2;--accent:#a7d7ff;--green:#8de0b0}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c30,#080d17 70%);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+main{max-width:720px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+header{padding:25px 4px 18px}h1{font-size:29px;letter-spacing:.04em;margin:0 0 5px}header p,.muted{color:var(--muted);font-size:13px;margin:0}
+.pill{display:inline-block;border:1px solid #34516c;border-radius:999px;padding:5px 10px;color:var(--accent);font-size:11px;letter-spacing:.08em}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.tab,button,select{font:inherit}
+.tab,button{border:1px solid #31445e;border-radius:13px;background:var(--panel2);color:var(--ink);padding:13px;cursor:pointer}
+.tab.active{background:#d8edff;color:#102033;border-color:#d8edff;font-weight:700}
+.card{background:rgba(20,31,49,.96);border:1px solid #263950;border-radius:19px;padding:17px;margin:12px 0;box-shadow:0 12px 35px #0003}
+h2{font-size:22px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin-bottom:15px}
+label{display:block;color:var(--muted);font-size:12px;margin:14px 0 7px}
+select{width:100%;padding:13px;border-radius:12px;background:#0e1929;border:1px solid #3a526e;color:var(--ink)}
+.recommend{font-size:30px;font-weight:800;color:var(--green);margin:5px 0}
+.line{background:#0b1524;border:1px solid #263950;border-radius:13px;padding:14px;line-height:1.7;font-weight:650}
+.note{line-height:1.55;font-size:14px}.note strong{color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:125px}
+a{color:var(--accent)}footer{font-size:12px;color:var(--muted);line-height:1.5;padding:12px 4px}
+#install{display:none;background:#d8edff;color:#102033;font-weight:750;border:0;width:100%;margin-top:10px}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none}
+</style>
+</head>
+<body><main>
+<header><span class="pill">TU ENTRENADOR DE APERTURAS</span><h1>OPENING COACH ♟</h1><p>Queen’s Gambit · Siciliana Najdorf</p><button id="install">Instalar Opening Coach</button></header>
+<div class="tabs"><button class="tab active" data-open="qg">Queen’s Gambit</button><button class="tab" data-open="naj">Najdorf Sicilian</button></div>
+<section class="card">
+<h2 id="openingTitle">Queen’s Gambit</h2><div class="sub" id="side">Juegas con blancas · 1. d4 d5 2. c4</div>
+<label id="prompt">¿Qué respondió tu rival con negras?</label>
+<select id="reply"></select>
+</section>
+<section class="card">
+<div class="sub">RESPUESTA DE REPERTORIO</div>
+<div class="recommend" id="move">3. Nc3</div><h2 id="variation">Queen’s Gambit Declined</h2>
+<label>SECUENCIA PRINCIPAL</label><div class="line" id="line"></div>
+<div class="note" style="margin-top:15px"><strong>Idea estratégica</strong><p id="idea"></p></div>
+<div class="note"><strong>Ojo con</strong><p id="warning"></p></div>
+<div class="actions"><button id="copy">Copiar línea</button><button id="next">Ver otra respuesta</button></div>
+</section>
+<section class="card"><h2>Cómo estudiar</h2><p class="note">Primero identifica la jugada rival, después aprende la respuesta y finalmente reproduce la línea en un tablero. Estas líneas son ejemplos de repertorio, no un motor que analice cualquier posición: comprueba siempre las tácticas.</p></section>
+<footer>Fuentes para verificar y ampliar: <a href="https://lichess.org/analysis" target="_blank" rel="noreferrer">Lichess Analysis</a> · <a href="https://www.chess.com/openings/Queens-Gambit" target="_blank" rel="noreferrer">Chess.com: Queen’s Gambit</a> · <a href="https://www.chess.com/openings/Sicilian-Defense-Najdorf-Variation" target="_blank" rel="noreferrer">Chess.com: Najdorf</a>.<br>Modo sin conexión disponible después de la primera visita online.</footer>
+</main>
+<script>
+const data={
+qg:{
+title:"Queen’s Gambit",side:"Juegas con blancas · 1. d4 d5 2. c4",prompt:"¿Qué respondió tu rival con negras?",options:{
+e6:{label:"2...e6 — Queen’s Gambit Declined",move:"3. Nc3",variation:"Queen’s Gambit Declined",line:"1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7",idea:"Desarrolla el caballo, presiona d5 y prepara el desarrollo del alfil.",warning:"No descuides el desarrollo ni avances peones del flanco de rey sin motivo."},
+c6:{label:"2...c6 — Slav Defense",move:"3. Nf3",variation:"Slav Defense",line:"1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. e3",idea:"Desarrolla con solidez y prepara Bd3 y el enroque.",warning:"Ten presente la lucha por el centro y la casilla e4."},
+dxc4:{label:"2...dxc4 — Queen’s Gambit Accepted",move:"3. Nf3",variation:"Queen’s Gambit Accepted",line:"1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4",idea:"Prioriza el desarrollo y prepara recuperar el peón de c4.",warning:"No gastes demasiados tiempos intentando conservar el peón extra."},
+e5:{label:"2...e5 — Albin Countergambit",move:"3. dxe5",variation:"Albin Countergambit",line:"1. d4 d5 2. c4 e5 3. dxe5 d4",idea:"Acepta el peón central y prepárate para responder al avance ...d4.",warning:"El avance ...d4 gana espacio; calcula antes de desarrollar automáticamente."}
+}},
+naj:{
+title:"Siciliana Najdorf",side:"Juegas con negras · 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6",prompt:"¿Qué jugó tu rival con blancas?",options:{
+Bg5:{label:"6. Bg5 — Main Line",move:"6...e6",variation:"Najdorf – Main Line",line:"1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6",idea:"Consolida el centro y prepara el desarrollo, manteniendo opciones de contrajuego.",warning:"La clavada sobre f6 puede generar tácticas; calcula antes de jugar ...Be7 o ...h6."},
+Be3:{label:"6. Be3 — English Attack",move:"6...e5",variation:"Najdorf – English Attack",line:"1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6",idea:"Ataca el caballo de d4 y gana espacio central; el caballo suele retirarse a b3.",warning:"La casilla d5 puede convertirse en una debilidad estratégica."},
+Be2:{label:"6. Be2 — Classical setup",move:"6...e5",variation:"Najdorf – Classical setup",line:"1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Be7",idea:"Gana espacio central y desarrolla de forma flexible.",warning:"Controla d5 y no avances peones sin completar el desarrollo."},
+h3:{label:"6. h3 — Adams-style setup",move:"6...e5",variation:"Najdorf – 6.h3",line:"1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. h3 e5",idea:"Aprovecha el tiempo invertido en h3 para disputar el centro.",warning:"No asumas que todas las continuaciones transponen a la misma línea; observa el siguiente movimiento."}
+}}
+};
+let current="qg";
+const $=id=>document.getElementById(id);
+function render(){const d=data[current],sel=$("reply");$("openingTitle").textContent=d.title;$("side").textContent=d.side;$("prompt").textContent=d.prompt;sel.innerHTML="";Object.entries(d.options).forEach(([k,v])=>{let o=document.createElement("option");o.value=k;o.textContent=v.label;sel.append(o)});show()}
+function show(){let v=data[current].options[$("reply").value];$("move").textContent=v.move;$("variation").textContent=v.variation;$("line").textContent=v.line;$("idea").textContent=v.idea;$("warning").textContent=v.warning}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.open;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()}));
+$("reply").addEventListener("change",show);
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("line").textContent);$("copy").textContent="¡Copiado!";setTimeout(()=>$("copy").textContent="Copiar línea",1400)}catch(e){$("copy").textContent="Selecciona y copia la línea"}});
+$("next").addEventListener("click",()=>{let s=$("reply");s.selectedIndex=(s.selectedIndex+1)%s.options.length;show()});
+render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+let deferred;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("install").style.display="block"});
+$("install").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("install").style.display="none"}else alert("En iPhone: abre esta página en Safari, toca Compartir y elige “Añadir a pantalla de inicio”.")});
+</script></body></html>
